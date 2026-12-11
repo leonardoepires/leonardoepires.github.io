@@ -1,2 +1,376 @@
-# leonardoepires.github.io
-Proposta para projeto de tese: Metaheurísticas agênticas para distribuição de regras de segurança em subestações digitais IEC 61850
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="theme-color" content="#ffffff"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metaheurísticas agênticas | Subestações IEC 61850</title>
+<style>
+
+:root{--ink:#1C2733;--muted:#5C6773;--blue:#1F4E79;--blue2:#3A6EA5;--tint:#EEF2F7;--edge:#C9D1DB;--c:#1F4E79;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Charter,Georgia,serif;
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-padding-top:18px}
+body{margin:auto;padding:0 24px 56px;max-width:920px;background:#fff;color:var(--ink);font:18px/1.7 var(--serif)}
+header{padding:28px 0 14px}
+.mast,aside,footer,figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 12px/1.5 var(--sans);letter-spacing:.06em}
+.mast{border-top:4px solid var(--ink);border-bottom:1px solid var(--edge);padding:11px 0;color:var(--ink)}
+.mast>span:first-child{display:flex;align-items:center}
+.mark{display:inline-grid;place-items:center;color:var(--blue);margin-right:9px}
+.mark svg{width:20px;height:20px}
+.hero{display:grid;grid-template-columns:1fr 26%;gap:28px;align-items:center;margin:34px 0 26px}
+h1{font-size:2.3rem;line-height:1.16;letter-spacing:-.012em;font-weight:600;margin:0;text-wrap:balance}
+em{font-style:italic;font-weight:inherit}
+.hero p{margin:16px 0 0;color:#3B4856;font-size:1.04rem}
+.hero svg g{stroke-width:1.7}
+nav,.buttons,.controls{display:flex;flex-wrap:wrap;gap:10px}
+nav{gap:8px;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge);padding:12px 0}
+a{color:var(--blue);text-underline-offset:3px}
+nav a{border:1px solid var(--edge);background:#fff;box-shadow:0 1px 2px rgba(28,39,51,.08);border-radius:6px;padding:6px 12px;font:600 .84rem/1.35 var(--sans);color:var(--blue);text-decoration:none;transition:background .15s,border-color .15s,box-shadow .15s}
+nav a:hover{background:var(--tint);border-color:var(--blue);box-shadow:0 2px 4px rgba(28,39,51,.12)}
+button{border:1px solid #8D9AAB;background:#fff;border-radius:2px;box-shadow:none;font:600 .84rem/1.35 var(--sans);color:var(--ink);cursor:pointer;padding:7px 14px}
+button:hover{background:var(--tint)}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+button:disabled{opacity:.55;cursor:wait}
+summary:hover,li:target{background:var(--tint)}
+:focus-visible{outline:3px solid #2F6FDE;outline-offset:3px}
+section{background:none;border:0;border-top:2px solid var(--ink);border-radius:0;box-shadow:none;margin:44px 0 56px;padding:0}
+h2{margin:0 0 22px;display:flex;align-items:center;gap:20px;padding:18px 0 14px;border-bottom:1px solid var(--edge);font:600 1.6rem/1.22 var(--serif);letter-spacing:-.005em}
+h2 b{flex:none;min-width:2.4rem;padding-right:20px;border-right:1px solid var(--edge);text-align:right;font:300 2.7rem/1 var(--serif);color:#7F93AB}
+h3{margin:28px 0 8px;line-height:1.32;font-size:1.1rem;font-weight:600;color:var(--blue)}p{margin:10px 0 16px}
+figure{margin:24px 0;padding:18px;border:1px solid var(--edge);border-radius:2px;background:#FAFBFD}
+figcaption{margin-bottom:16px;padding-bottom:9px;border-bottom:1px solid var(--edge);color:var(--muted);letter-spacing:.02em}
+svg{width:100%;display:block}svg text{font:600 17px var(--sans);fill:var(--ink);text-anchor:middle}
+.node rect,.wire{stroke:var(--ink);stroke-width:1.2}.wire{fill:none;marker-end:url(#arrow)}
+svg [stroke-width="3"]{stroke-width:1.7}
+.active rect,.active circle{fill:#C9DCF0;stroke:var(--blue);stroke-width:2.4}
+.ok rect{fill:var(--blue);stroke:var(--blue)}.ok text{fill:#fff}
+.bad rect{fill:#ECEEF1;stroke:#6B7889;stroke-dasharray:3 3}.bad text{fill:var(--muted)}
+.moving{stroke-dasharray:9 6;animation:flow 1s linear infinite}@keyframes flow{to{stroke-dashoffset:-30}}
+aside,footer{border-top:1px solid var(--edge);padding-top:12px;margin-top:26px;letter-spacing:.01em;color:var(--muted);font-weight:500}aside a{white-space:nowrap}
+.buttons,.controls{margin-top:16px}
+blockquote{margin:24px 0;padding:4px 0 4px 22px;border:0;border-left:3px solid var(--blue);background:none;font:italic 400 1.14rem/1.55 var(--serif)}
+output{display:block;margin-top:16px;padding:10px 14px;background:var(--tint);border-top:2px solid var(--blue);font:500 .92rem/1.5 var(--sans)}
+details{border-top:1px solid var(--edge)}details:last-of-type{border-bottom:1px solid var(--edge)}
+summary{display:flex;align-items:center;gap:14px;padding:12px 4px;cursor:pointer;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"";flex:none;width:12px;height:12px;background:linear-gradient(var(--blue),var(--blue)) center/12px 1.5px no-repeat,linear-gradient(var(--blue),var(--blue)) center/1.5px 12px no-repeat}
+details[open]>summary:before{background:linear-gradient(var(--blue),var(--blue)) center/12px 1.5px no-repeat}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;font:.86rem/1.45 var(--sans)}
+th,td{padding:9px;border:0;border-bottom:1px solid var(--edge);text-align:center}
+td{font-size:1.05rem;font-family:var(--sans),"Segoe UI Symbol","Noto Sans Symbols2","DejaVu Sans",sans-serif}td:first-child{font-size:.86rem}
+thead th{border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);font-weight:700}
+tbody tr:last-child td{background:var(--tint);border-top:1px solid var(--ink);border-bottom:2px solid var(--ink);font-weight:700}td:first-child{text-align:left}
+ol{list-style:none;padding-left:0;counter-reset:n}
+ol li{counter-increment:n;position:relative;padding:5px 5px 5px 2.2em}
+ol li:before{content:counter(n) ".";position:absolute;left:0;top:5px;font-weight:700;color:var(--blue)}
+#referencias li{padding-left:3em;font-size:.92rem;overflow-wrap:anywhere;margin-bottom:9px}
+#referencias li:before{content:"[" counter(n) "]";font:600 .85rem var(--sans);top:7px}
+#referencias li a{font-weight:700}
+.eq{font:1.14rem/1.8 Georgia,serif}
+blockquote.eq{text-align:center;border:1px solid var(--edge);border-left:3px solid var(--blue);background:#fff;padding:14px 18px}
+@media(max-width:660px){body{font-size:16.5px;padding:0 16px 20px}.hero{display:block}.hero svg{width:145px;margin:14px auto}h1{font-size:1.75rem}.mast{font-size:10.5px}nav{gap:6px 16px}nav a,button{font-size:.8rem}h2{font-size:1.25rem;gap:12px}h2 b{min-width:1.6rem;padding-right:12px;font-size:2rem}figure{padding:10px;overflow:auto}figure svg{min-width:520px}.canvas{overflow:auto}aside{font-size:11px}.hero p{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{nav,button,aside a{display:none}figure,h2{break-inside:avoid}.scroll{overflow:visible}}
+
+</style></head><body id="inicio">
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#1C2733"/></marker></defs></svg>
+<header><div class="mast"><span><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span> PROJETO DE TESE - DOUTORADO EM CIÊNCIA DA COMPUTAÇÃO</span><span>PPGCO/FACOM/UFU</span></div>
+<div class="hero"><div><h1>Metaheurísticas agênticas para distribuição de regras de segurança em subestações digitais IEC 61850</h1>
+<p>Acoplado a um switch programável, o nó de borda (TICK) usa um agente LLM para propor quais regras de segurança instalar, manter, remover ou compartilhar em redes IEC 61850. O switch executa as regras aprovadas por validação determinística, respeitando os limites de memória e latência. Os TICKs trocam cápsulas de regras por gossip seletivo dentro de uma mesma subestação e entre subestações, mantendo os dados brutos do processo no local de origem.</p></div><svg role="img" aria-label="Torre elétrica, switch programável e escudo de proteção" viewBox="0 0 260 236"><defs><pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.5" fill="#1C2733"/></pattern></defs>
+<circle cx="133" cy="116" r="100" fill="#becfe3"/><circle cx="168" cy="131" r="89" fill="url(#dots)"/>
+<g stroke="#1C2733" stroke-width="3" stroke-linejoin="round" fill="none"><path d="M12 63Q41 80 86 51Q150 87 224 42M8 91Q52 105 86 78Q157 121 251 70"/>
+<path fill="#fff" d="M47 168L85 15L123 168H110L85 64L60 168Z"/><path d="M64 112L105 137H65L104 112H64M61 152L101 112M53 168L110 136M118 168L62 136"/>
+<path fill="#fff" d="M40 54L85 37L130 54ZM32 82L85 65L138 82Z"/><path d="M41 54v11m88-11v11M33 82v10m104-10v10"/>
+<path fill="#1C2733" d="M43 170l83-31 112 24v30l-84 35-111-28Z"/>
+<path fill="#dcdfe5" d="M40 163l83-31 112 24v30l-84 35-111-28Z"/><path fill="#edeef1" d="M40 163l83-31 112 24-84 35Z"/><path fill="#fff" d="M40 163l111 28v30L40 193Z"/>
+<path fill="#7a9cc6" d="M49 175l9 2v9l-9-2Z"/><path fill="#7a9cc6" d="M65 179l9 2v9l-9-2Z"/><path fill="#1C2733" d="M81 183l9 2v9l-9-2Z"/><path fill="#1C2733" d="M97 187l9 2v9l-9-2Z"/><path fill="#1C2733" d="M113 191l9 2v9l-9-2Z"/><path fill="#1C2733" d="M129 195l9 2v9l-9-2Z"/>
+<path d="M165 198l56-23m-56 31 56-23M95 159l80 2m-16-8 16 8-17 7"/>
+<path fill="#b7cae0" d="M182 32l47 16v35q0 30-47 54-47-24-47-54V48Z"/><path fill="#fff" d="M187 48l-30 39h20l-6 28 33-43h-21Z"/>
+<path fill="#fff" d="M30 10l4 14 14 4-14 4-4 14-4-14-14-4 14-4ZM235 105l4 13 12 4-12 4-4 13-4-13-12-4 12-4Z"/></g></svg></div>
+<nav aria-label="Seções da página"><a href="#visao">Visão geral</a>
+<a href="#iec">IEC 61850</a>
+<a href="#problema">Problema</a>
+<a href="#agentes">Agentes de IA</a>
+<a href="#arquitetura">Arquitetura</a>
+<a href="#gossip">Otimização e Gossip</a>
+<a href="#trabalhos">Trabalhos relacionados</a>
+<a href="#avaliacao">Avaliação</a>
+<a href="#etapas">Etapas</a>
+<a href="#decisoes">Decisões de projeto</a>
+<a href="#referencias">Referências</a></nav></header>
+<main>
+<section id="visao"><h2><b>0</b>Visão geral</h2>
+<p>O <strong>switch programável</strong> aplica regras enquanto encaminha o tráfego. Sua memória é limitada. Por isso, a proposta associa a cada switch um nó de borda chamado <strong>TICK</strong>, que mantém um catálogo local maior e supervisiona a seleção de regras.</p>
+<figure><figcaption>FIG. 01 &nbsp; / &nbsp; Síntese da proposta</figcaption><svg role="img" aria-label="Tráfego IEC 61850, switch P4, TICK com agente e gossip seletivo" viewBox="0 0 720 150"><g transform="translate(90 57)"><g stroke="#1C2733" fill="none" stroke-width="3" stroke-linejoin="round"><circle r="44" fill="#cbd8e9"/><path d="M-33 0h13l7-17 11 34L7-9l6 9h20"/><path d="M52 0h75m-9-8 9 8-9 8"/></g><text y="76">Tráfego IEC 61850</text></g><g transform="translate(270 57)"><g stroke="#1C2733" fill="none" stroke-width="3" stroke-linejoin="round"><circle r="44" fill="#d6e1ee"/><rect x="-32" y="-16" width="64" height="32" rx="3" fill="white"/><path d="M-23 1h9m5 0h9m5 0h9m5 0h5" stroke-width="7"/><path d="M52 0h75m-9-8 9 8-9 8"/></g><text y="76">Switch P4</text></g><g transform="translate(450 57)"><g stroke="#1C2733" fill="none" stroke-width="3" stroke-linejoin="round"><circle r="44" fill="#e1e4e9"/><rect x="-23" y="-17" width="46" height="36" rx="3" fill="white"/><path d="M0-18v-9m-10 22v8m20-8v8m-15 7H5M-29-6V6M29-6V6"/><path d="M52 0h75m-9-8 9 8-9 8"/></g><text y="76">TICK e agente</text></g><g transform="translate(630 57)"><g stroke="#1C2733" fill="none" stroke-width="3" stroke-linejoin="round"><circle r="44" fill="#cad5dd"/><path d="M0-20L-23 15H23Z"/><circle cx="0" cy="-20" r="8" fill="white"/><circle cx="-23" cy="15" r="8" fill="white"/><circle cx="23" cy="15" r="8" fill="white"/></g><text y="76">Gossip seletivo</text></g></svg></figure>
+
+<p>O switch envia telemetria ao TICK. O agente propõe mudanças e ferramentas determinísticas verificam se elas são admissíveis. Pelo <strong>gossip seletivo</strong>, os TICKs trocam cápsulas de regras e resumos agregados. Os dados brutos ficam na zona de origem.</p>
+<aside>Proposta · pp. 1–4 · I e IV <a href="#inicio">↑ Início</a></aside></section>
+<!-- Etapa 2 · Comunicação e distribuição -->
+<section id="iec"><h2><b>1</b>Subestações digitais IEC 61850</h2>
+
+<p>Em uma subestação digital, dispositivos eletrônicos inteligentes (IEDs) trocam eventos e medições para proteger e automatizar o sistema elétrico. A IEC 61850 define modelos de dados e serviços para essa comunicação.</p>
+<p><strong>GOOSE</strong> distribui eventos de um publicador aos assinantes. <strong>Sampled Values (SV)</strong> transporta medições elétricas amostradas pelas <i>merging units</i>. Os dois serviços usam multicast Ethernet. A ordem e o tempo de chegada das mensagens importam para a proteção.</p>
+<figure><figcaption>FIG. 02 &nbsp; / &nbsp; Comunicação IEC 61850</figcaption><div id="trafego"><svg role="img" aria-label="Dois fluxos pelo mesmo switch Ethernet" viewBox="0 0 700 200"><path class="wire" d="M185 45H260M440 45H510"/><path class="wire" d="M185 149H260M440 149H510"/>
+<text x="222" y="30">GOOSE</text><text x="222" y="134">SV</text>
+<rect x="260" y="9" width="180" height="175" rx="3" fill="#eff3f9" stroke="#1C2733" stroke-width="2"/>
+<g class="node"><rect x="5" y="22" width="180" height="46" rx="3" fill="#fff"/><text x="95" y="51">IED publicador</text></g><g class="node"><rect x="260" y="22" width="180" height="46" rx="3" fill="#fff"/><text x="350" y="51">Switch P4</text></g><g class="node"><rect x="510" y="22" width="185" height="46" rx="3" fill="#fff"/><text x="602.5" y="51">IED assinante</text></g><g class="node"><rect x="5" y="126" width="180" height="46" rx="3" fill="#fff"/><text x="95" y="155">Merging unit</text></g><g class="node"><rect x="260" y="126" width="180" height="46" rx="3" fill="#fff"/><text x="350" y="155">Switch P4</text></g><g class="node"><rect x="510" y="126" width="185" height="46" rx="3" fill="#fff"/><text x="602.5" y="155">Relé de proteção</text></g><text x="350" y="103">Ethernet</text></svg><div class="buttons"><button aria-pressed="true">Ver tudo</button><button aria-pressed="false">GOOSE</button><button aria-pressed="false">Sampled Values</button></div><div class="controls"><button>▶ Ver passo a passo</button> <button>Próximo passo</button></div><output aria-live="polite">Os dois fluxos passam pelo mesmo switch. Selecione um serviço ou percorra a comunicação.</output></div></figure>
+
+<h3>Como reconhecer uma comunicação esperada?</h3><p>A linguagem de configuração SCL descreve dispositivos, conjuntos de dados e relações de comunicação. Com ela, o TICK pode conferir se o publicador e os assinantes pertencem ao contexto previsto para aquele <i>bay</i>, a divisão da subestação atendida pelo switch. <a href="#r9">[9]</a></p>
+<p>O programa P4 pode examinar campos, contar eventos, espelhar tráfego suspeito, limitar a taxa ou descartar quadros que correspondam a padrões maliciosos verificados. <a href="#r7">[7]</a></p>
+<figure><figcaption>FIG. 03 &nbsp; / &nbsp; Anatomia de uma cápsula de regra</figcaption><svg role="img" aria-label="Campos de uma cápsula de regra" viewBox="0 0 660 192"><g class="node"><rect x="5" y="5" width="210" height="46" rx="3" fill="#cedaea"/><text x="110" y="34">Gatilho</text></g><g class="node"><rect x="225" y="5" width="210" height="46" rx="3" fill="#e1e3e6"/><text x="330" y="34">Ação</text></g><g class="node"><rect x="445" y="5" width="210" height="46" rx="3" fill="#e2eaf3"/><text x="550" y="34">Custo de recursos</text></g><g class="node"><rect x="5" y="68" width="210" height="46" rx="3" fill="#dde4e9"/><text x="110" y="97">Validade</text></g><g class="node"><rect x="225" y="68" width="210" height="46" rx="3" fill="#e9eaee"/><text x="330" y="97">Proveniência</text></g><g class="node"><rect x="445" y="68" width="210" height="46" rx="3" fill="#d8e0e6"/><text x="550" y="97">Confiança</text></g><g class="node"><rect x="5" y="131" width="210" height="46" rx="3" fill="#cedaea"/><text x="110" y="160">Escopo IEC 61850</text></g><g class="node"><rect x="225" y="131" width="210" height="46" rx="3" fill="#e1e3e6"/><text x="330" y="160">Reversão</text></g><g class="node"><rect x="445" y="131" width="210" height="46" rx="3" fill="#e2eaf3"/><text x="550" y="160">Expiração</text></g></svg></figure>
+
+<p>Uma cápsula reúne a condição que aciona a regra, a ação prevista e os dados necessários para avaliar custo, risco e aplicabilidade. Um gatilho pode ser uma incompatibilidade entre publicador e assinante. Uma ação possível é apenas observar o tráfego em modo sombra.</p>
+<aside>Proposta · pp. 2–4 · II e IV-C <a href="#inicio">↑ Início</a></aside></section>
+
+<section id="problema"><h2><b>2</b>O problema de distribuição de regras</h2>
+
+<p>Uma regra útil para identificar anomalias temporais pode disputar espaço com outra que verifica publicadores. Mesmo regras confiáveis precisam caber na tabela e respeitar o orçamento de latência. Enviar o catálogo inteiro a todos os pares também consome banda e replica conhecimento redundante.</p>
+<figure><figcaption>FIG. 04 &nbsp; / &nbsp; Memória do switch e catálogo local</figcaption><div id="memoria"><svg role="img" aria-label="Oito posições ilustrativas e um catálogo maior no TICK" viewBox="0 0 700 210"><text x="350" y="24">Switch P4 · conjunto ativo</text><g class="node"><rect x="11" y="39" width="75" height="46" rx="3" fill="#dce5f1"/><text x="48.5" y="68">R1</text></g><g class="node"><rect x="97" y="39" width="75" height="46" rx="3" fill="#dce5f1"/><text x="134.5" y="68">R2</text></g><g class="node"><rect x="183" y="39" width="75" height="46" rx="3" fill="#dce5f1"/><text x="220.5" y="68">R3</text></g><g class="node"><rect x="269" y="39" width="75" height="46" rx="3" fill="#dce5f1"/><text x="306.5" y="68">R4</text></g><g class="node"><rect x="355" y="39" width="75" height="46" rx="3" fill="#dce5f1"/><text x="392.5" y="68">R5</text></g><g class="node"><rect x="441" y="39" width="75" height="46" rx="3" fill="#dce5f1"/><text x="478.5" y="68">R6</text></g><g class="node"><rect x="527" y="39" width="75" height="46" rx="3" fill="#dce5f1"/><text x="564.5" y="68">R7</text></g><g class="node"><rect x="613" y="39" width="75" height="46" rx="3" fill="#dce5f1"/><text x="650.5" y="68">R8</text></g><path class="wire" d="M330 142V93"/><path class="wire" d="M370 93V142"/><g class="node"><rect x="12" y="149" width="676" height="53" rx="3" fill="#e1e7ec"/><text x="350" y="181.5">TICK · catálogo de cápsulas disponíveis</text></g></svg><div class="buttons"><button aria-pressed="true">Memória disponível</button><button aria-pressed="false">Memória cheia</button><button aria-pressed="false">Nova regra prioritária</button><button aria-pressed="false">Regra expirada</button><button aria-pressed="false">Substituição</button></div><output aria-live="polite">Exemplo didático com oito posições. A capacidade real depende do alvo P4.</output></div></figure>
+
+<blockquote>Quais regras devem permanecer no switch, quais devem ser armazenadas no TICK e quais devem ser compartilhadas com outros participantes?</blockquote>
+<aside>Proposta · pp. 2–5 · II-B, IV-D e V-A <a href="#inicio">↑ Início</a></aside></section>
+
+<script>
+function painel(id,render,steps){
+ const root=document.getElementById(id),buttons=[...root.querySelectorAll('.buttons button')],out=root.querySelector('output'),nodes=[...root.querySelectorAll('.node')],wires=[...root.querySelectorAll('.wire')];
+ let mode=0,k=-1,timer;
+ function draw(){
+ nodes.forEach(n=>n.setAttribute('class','node'));wires.forEach(w=>w.classList.remove('moving'));
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));
+ out.textContent=render(mode,k,nodes,wires);
+ }
+ buttons.forEach((b,i)=>b.onclick=()=>{mode=i;k=-1;draw()});
+ if(steps){
+ const [auto,next]=root.querySelectorAll('.controls button');
+ function stop(){clearInterval(timer);timer=null;buttons.concat(next).forEach(b=>b.disabled=false);auto.textContent='▶ Ver passo a passo'}
+ function advance(){k=(k+1)%steps(mode);draw();if(k===steps(mode)-1)stop()}
+ next.onclick=advance;
+ auto.onclick=()=>{if(timer){stop();return}k=-1;buttons.concat(next).forEach(b=>b.disabled=true);auto.textContent='■ Parar';timer=setInterval(advance,1850);advance()};
+ }draw()
+}
+painel('trafego',(m,k,n,w)=>{
+ const desc=['O IED publica um evento GOOSE.','O switch processa o quadro GOOSE conforme as regras instaladas.','O IED assinante recebe o evento.','A merging unit publica medições amostradas.','O switch encaminha o fluxo SV.','O relé recebe as amostras para proteção.'];
+ const j=k+(m===2?3:0);
+ n.forEach((e,i)=>{e.style.opacity=m&&Math.floor(i/3)!==m-1?'.22':'1';if(k<0?m&&Math.floor(i/3)===m-1:i===j)e.classList.add('active')});
+ w.forEach((e,i)=>{e.style.opacity=m&&i!==m-1?'.15':'1';if(k>=0?i===Math.floor(j/3):m===i+1)e.classList.add('moving')});
+ return k<0?['Dois serviços pelo mesmo switch. Selecione um fluxo ou avance passo a passo.','GOOSE distribui eventos aos assinantes.','SV leva amostras elétricas ao dispositivo de proteção.'][m]:desc[j]
+},m=>m?3:6);
+painel('memoria',(m,k,n)=>{
+ n.slice(0,8).forEach((e,i)=>{e.querySelector('text').textContent=m===0&&i>5?'Livre':m===4&&i===7?'R9':'R'+(i+1);if(!m&&i>5||m===4&&i===7)e.classList.add('ok');if(m===3&&i===7)e.classList.add('bad')});
+ n[8].querySelector('text').textContent=['TICK · catálogo local','TICK · catálogo local','TICK · R9 aguarda avaliação','TICK · verificar validade de R8','TICK · R8 rebaixada'][m];
+ if(m===2)n[8].classList.add('active');
+ return ['Seis de oito posições ocupadas. Os números são ilustrativos.','A tabela está cheia. Uma promoção exige liberar espaço.','A prioridade de R9 não dispensa a validação nem a análise do custo.','R8 venceu. O operador Evict permite remover uma regra expirada.','Em outro cenário, R8 ainda é válida. Após aprovação, volta ao TICK e R9 ocupa sua posição.'][m]
+});
+</script>
+<!-- Etapa 3 · Agentes e arquitetura -->
+<section id="agentes"><h2><b>3</b>Metaheurísticas agênticas</h2>
+
+<p>Uma heurística orienta uma escolha, como dar preferência a pares que já enviaram regras úteis. Uma metaheurística organiza a busca entre escolhas possíveis. Trabalhos recentes citam algoritmos genéticos e recozimento simulado como exemplos clássicos. <a href="#r14">[14]</a> <a href="#r19">[19]</a></p></p>
+<p>Nesta proposta, um modelo de linguagem usa ferramentas do domínio para combinar um conjunto limitado de operações. A cada iteração, o plano passa por verificação e avaliação antes da autorização.</p>
+<figure><figcaption>FIG. 05 &nbsp; / &nbsp; Três estratégias de seleção</figcaption><div id="estrategia"><svg role="img" aria-label="Contexto → Seleção → Plano → Aplicação" viewBox="0 0 700 72"><g class="node"><rect x="2" y="10" width="144" height="52" rx="3" fill="#d0dceb"/><text x="74" y="42">Contexto</text></g><path class="wire" d="M146 36h30"/><g class="node"><rect x="177" y="10" width="144" height="52" rx="3" fill="#dee6f1"/><text x="249" y="42">Seleção</text></g><path class="wire" d="M321 36h30"/><g class="node"><rect x="352" y="10" width="144" height="52" rx="3" fill="#e9ebef"/><text x="424" y="42">Plano</text></g><path class="wire" d="M496 36h30"/><g class="node"><rect x="527" y="10" width="144" height="52" rx="3" fill="#d5dde4"/><text x="599" y="42">Aplicação</text></g></svg><div class="buttons"><button aria-pressed="true">Estática</button><button aria-pressed="false">Metaheurística clássica</button><button aria-pressed="false">Agêntica</button></div><output aria-live="polite">Regras fixas no switch.</output></div></figure>
+
+<figure><figcaption>FIG. 06 &nbsp; / &nbsp; Operadores disponíveis ao agente</figcaption><div id="operadores"><svg role="img" aria-label="Nove operadores de planejamento" viewBox="0 0 660 194"><g class="node"><rect x="4" y="5" width="210" height="46" rx="3" fill="#f0f1f4"/><text x="109" y="34">Promote</text></g><g class="node"><rect x="224" y="5" width="210" height="46" rx="3" fill="#f0f1f4"/><text x="329" y="34">Demote</text></g><g class="node"><rect x="444" y="5" width="210" height="46" rx="3" fill="#f0f1f4"/><text x="549" y="34">Evict</text></g><g class="node"><rect x="4" y="69" width="210" height="46" rx="3" fill="#f0f1f4"/><text x="109" y="98">Compress</text></g><g class="node"><rect x="224" y="69" width="210" height="46" rx="3" fill="#f0f1f4"/><text x="329" y="98">Request Evidence</text></g><g class="node"><rect x="444" y="69" width="210" height="46" rx="3" fill="#f0f1f4"/><text x="549" y="98">Gossip Capsule</text></g><g class="node"><rect x="4" y="133" width="210" height="46" rx="3" fill="#f0f1f4"/><text x="109" y="162">Quarantine Peer</text></g><g class="node"><rect x="224" y="133" width="210" height="46" rx="3" fill="#f0f1f4"/><text x="329" y="162">Shadow Rule</text></g><g class="node"><rect x="444" y="133" width="210" height="46" rx="3" fill="#f0f1f4"/><text x="549" y="162">Rollback</text></g></svg><div class="buttons"><button aria-pressed="true">Promote</button><button aria-pressed="false">Demote</button><button aria-pressed="false">Evict</button><button aria-pressed="false">Compress</button><button aria-pressed="false">Request Evidence</button><button aria-pressed="false">Gossip Capsule</button><button aria-pressed="false">Quarantine Peer</button><button aria-pressed="false">Shadow Rule</button><button aria-pressed="false">Rollback</button></div><output aria-live="polite">Selecione uma operação.</output></div></figure>
+
+<p>Por exemplo, o agente pode solicitar evidências e propor observação em modo sombra. Mesmo que a observação seja favorável, a promoção depende das verificações locais. <a href="#r13">[13]</a> <a href="#r14">[14]</a></p>
+<aside>Proposta · pp. 2 e 4–5 · II-C e V <a href="#inicio">↑ Início</a></aside></section>
+
+<section id="arquitetura"><h2><b>4</b>Arquitetura distribuída TICK</h2>
+
+<p>Em cada <i>bay</i>, o switch executa as regras instaladas. Ao lado dele, o TICK recebe contadores e resumos, acompanha a utilidade das regras e preserva o estado necessário para reverter mudanças.</p>
+<figure><figcaption>FIG. 07 &nbsp; / &nbsp; Três camadas da arquitetura</figcaption><svg role="img" aria-label="Camadas de colaboração, inteligência local e plano de dados" viewBox="0 0 720 369"><rect x="3" y="3" width="714" height="96" fill="#e6ebef" rx="3"/><rect x="3" y="134" width="714" height="97" fill="#f1f2f5" rx="3"/><rect x="3" y="266" width="714" height="100" fill="#ebf1f7" rx="3"/>
+<text x="360" y="26">3 · Colaboração entre TICKs</text><path class="wire" d="M190 64H270M450 64H530M360 88V135M92 265V230M630 231V266M185 329H270M450 329H535"/>
+<g class="node"><rect x="14" y="41" width="176" height="46" rx="3" fill="#fff"/><text x="102" y="70">TICK par</text></g><g class="node"><rect x="270" y="41" width="180" height="46" rx="3" fill="#cbd6de"/><text x="360" y="70">TICK local</text></g><g class="node"><rect x="530" y="41" width="176" height="46" rx="3" fill="#fff"/><text x="618" y="70">TICK par</text></g>
+<text x="360" y="158">2 · Inteligência local</text>
+<g class="node"><rect x="12" y="173" width="165" height="46" rx="3" fill="#fff"/><text x="94.5" y="202">Telemetria</text></g><g class="node"><rect x="189" y="173" width="165" height="46" rx="3" fill="#fff"/><text x="271.5" y="202">Catálogo</text></g><g class="node"><rect x="366" y="173" width="165" height="46" rx="3" fill="#fff"/><text x="448.5" y="202">Agente</text></g><g class="node"><rect x="543" y="173" width="165" height="46" rx="3" fill="#fff"/><text x="625.5" y="202">Verificação</text></g>
+<text x="360" y="256">↑ Resumos e contadores · Atualizações autorizadas ↓</text>
+<text x="360" y="291">1 · Plano de dados</text><g class="node"><rect x="9" y="306" width="176" height="46" rx="3" fill="#fff"/><text x="97" y="335">IED publicador</text></g><g class="node"><rect x="270" y="306" width="180" height="46" rx="3" fill="#dee6f1"/><text x="360" y="335">Switch P4</text></g><g class="node"><rect x="535" y="306" width="176" height="46" rx="3" fill="#fff"/><text x="623" y="335">IED assinante</text></g></svg></figure>
+
+<p>O agente atua no planejamento, fora do processamento de cada pacote. O verificador confere campos, relações SCL, recursos P4 e políticas de segurança. O autorizador decide se a ação pode seguir para o plano de controle ou para a rede de colaboração.</p>
+<figure><figcaption>FIG. 08 &nbsp; / &nbsp; Ciclo de controle em cinco estágios</figcaption><div id="ciclo"><svg role="img" aria-label="Ciclo com retorno após execução ou rejeição" viewBox="0 0 700 243"><path class="wire" d="M202 43H248"/><path class="wire" d="M450 43H496"/><path class="wire" d="M596 67V116"/><path class="wire" d="M496 139H450"/><path class="wire" d="M248 139H202"/><path class="wire" stroke-dasharray="6 5" d="M102 163V210H698V5H102V19"/><text x="352" y="201">Retorno para a próxima iteração</text>
+<g class="node"><rect x="2" y="20" width="200" height="46" rx="3" fill="#fff"/><text x="102" y="49">1 · Sumarização</text></g><g class="node"><rect x="249" y="20" width="201" height="46" rx="3" fill="#fff"/><text x="349.5" y="49">2 · Proposição</text></g><g class="node"><rect x="497" y="20" width="198" height="46" rx="3" fill="#fff"/><text x="596" y="49">3 · Validação</text></g><g class="node"><rect x="497" y="116" width="198" height="46" rx="3" fill="#fff"/><text x="596" y="145">4 · Avaliação</text></g><g class="node"><rect x="249" y="116" width="201" height="46" rx="3" fill="#fff"/><text x="349.5" y="145">5 · Autorização</text></g><g class="node"><rect x="2" y="116" width="200" height="46" rx="3" fill="#eee"/><text x="102" y="145">Desfecho</text></g></svg><div class="buttons"><button aria-pressed="true">Promoção aprovada</button><button aria-pressed="false">Memória insuficiente</button><button aria-pressed="false">Inconsistência SCL</button><button aria-pressed="false">Benefício insuficiente</button><button aria-pressed="false">Regra recebida</button><button aria-pressed="false">Rollback</button></div><div class="controls"><button>▶ Ver passo a passo</button> <button>Próximo passo</button></div><output aria-live="polite">Escolha um cenário e avance.</output></div></figure>
+
+<p>Os cenários ilustram trajetórias possíveis. A rejeição gera um registro para iterações posteriores. Uma nova tentativa pode ser rejeitada novamente.</p>
+<aside>Proposta · pp. 3–6 · IV-A, IV-B e V <a href="#inicio">↑ Início</a></aside></section>
+
+<script>
+painel('estrategia',(m,k,n)=>{
+ const a=[['Regras fixas','Tabela','Switch P4','Aplicação'],['Objetivo','Busca','Seleção','Plano'],['Telemetria','Agente','Validação','Autorização']];
+ n.forEach((e,i)=>e.querySelector('text').textContent=a[m][i]);n[1].classList.add('active');
+ return ['O conjunto de regras permanece fixo no switch.','Uma estratégia como o recozimento simulado busca uma seleção segundo um objetivo definido.','Com ferramentas do domínio, o agente combina operadores. O plano precisa passar pela validação e obter autorização.'][m]
+});
+painel('operadores',(m,k,n)=>{
+ n[m].classList.add('active');
+ return ['Promover uma regra verificada para o switch.','Retirar a regra do switch e mantê-la no TICK.','Remover uma regra expirada.','Agrupar regras em uma condição mais abrangente.','Pedir evidências adicionais a um par.','Enviar uma cápsula de regra a outro TICK.','Colocar um par em quarentena.','Observar a regra candidata sem bloquear tráfego.','Restaurar um estado anterior seguro.'][m]+' A operação depende de validação e autorização.'
+});
+const casos=[
+['Promover uma regra verificada.','A regra é compatível com a SCL e cabe na tabela.','A avaliação favorece a promoção.','Promoção autorizada.','Instalar pelo plano de controle e manter o estado de reversão.'],
+['Promover uma regra adicional.','A tabela não comporta a nova regra.','Registrar a rejeição por falta de memória. A tabela permanece intacta.'],
+['Promover uma regra para o bay local.','A relação entre publicador e assinante diverge da SCL.','Registrar a divergência e rejeitar a promoção.'],
+['Trocar o conjunto ativo.','O plano atende às restrições.','O ganho não compensa os custos na função objetivo.','O autorizador rejeita a troca.','Registrar o benefício insuficiente e manter as regras.'],
+['Considerar a promoção de uma cápsula recebida.','Neste exemplo, origem, confiança, modo sombra, SCL e recursos foram verificados.','A utilidade local favorece a regra.','Promoção autorizada após os controles locais.','Aplicar a atualização com estado de reversão.'],
+['Propor a restauração de um estado seguro.','O verificador confere a restauração e os recursos.','A avaliação favorece a reversão.','Reversão autorizada.','Restaurar o estado anterior pelo plano de controle.']];
+painel('ciclo',(m,k,n,w)=>{
+ const a=casos[m],fail=m>0&&m<4,last=k===a.length,idx=last?5:k;
+ n[5].querySelector('text').textContent=last?(fail?'Rejeição':'Execução'):'Desfecho';
+ if(k<0)return 'Cenário ilustrativo · '+a[0]+' Use os controles para iniciar.';
+ n[idx].classList.add(last?(fail?'bad':'ok'):idx===2&&a.length===3||idx===4&&fail?'bad':'active');
+ if(last)w[5].classList.add('moving');
+ return k===0?'O TICK resume a telemetria e a utilidade das regras.':a[k-1]
+},m=>casos[m].length+1);
+</script>
+<!-- Etapa 4 · Otimização e literatura -->
+<section id="gossip"><h2><b>5</b>Otimização e Gossip seletivo</h2>
+
+<h3>5.1 · Cápsulas de regras</h3>
+<p>O destinatário precisa saber onde a regra se aplica, quanto custa e de onde veio. A cápsula permite examinar essas informações antes de decidir se vale a pena usá-la.</p>
+<figure><figcaption>O que atravessa a rede?</figcaption><div id="capsula"><svg role="img" aria-label="Envio de conhecimento entre TICKs" viewBox="0 0 690 156"><path class="wire" d="M174 46H257M437 46H515"/><g class="node"><rect x="4" y="23" width="170" height="46" rx="3" fill="#fff"/><text x="89" y="52">TICK de origem</text></g><g class="node"><rect x="257" y="23" width="180" height="46" rx="3" fill="#fff"/><text x="347" y="52">Cápsula</text></g><g class="node"><rect x="515" y="23" width="170" height="46" rx="3" fill="#fff"/><text x="600" y="52">TICK de destino</text></g><g class="node"><rect x="4" y="94" width="170" height="46" rx="3" fill="#fff"/><text x="89" y="123">Dados brutos</text></g><text x="396" y="124">Os registros permanecem na origem.</text></svg><div class="buttons"><button aria-pressed="true">Cápsula</button><button aria-pressed="false">Resumo agregado</button></div><div class="controls"><button>▶ Ver passo a passo</button> <button>Próximo passo</button></div><output aria-live="polite">Escolha o conteúdo da transferência.</output></div></figure>
+
+<h3>5.2 · Função objetivo</h3>
+<p>O sistema escolhe onde instalar regras (<i>x</i>), onde armazená-las (<i>y</i>) e quais ligações manter entre TICKs (<i>z</i>). Cada variável é binária. A função J combina ganhos e custos ponderados.</p>
+<blockquote class="eq">max J = C(x, y, z) + λN(z) + ρD(y, z)<br>− αL(x) − βB(z) − γH(x) − δQ(y, z) &nbsp; (1)</blockquote>
+<details><summary>Quais ganhos elevam J?</summary><p>C representa a cobertura de ataques, N a novidade esperada pelo gossip e D a diversidade das regras.</p></details>
+<details><summary>Quais custos reduzem J?</summary><p>L é a latência adicional, B a sobrecarga de comunicação, H a rotatividade das regras e Q o risco de confiança ou segurança. As letras gregas ponderam esses termos.</p></details>
+<details><summary>Quais soluções são admissíveis?</summary><p>Para cada switch s e TICK t, a soma dos custos de memória precisa caber no orçamento disponível.<br><span class="eq">∑<sub>r∈R</sub> m<sub>r</sub> x<sub>s,r</sub> ≤ M<sub>s</sub><sup>sw</sup> &nbsp; e &nbsp; ∑<sub>r∈R</sub> m̃<sub>r</sub> y<sub>t,r</sub> ≤ M<sub>t</sub><sup>tick</sup> &nbsp; (2)</span><br>Também se aplicam limites de latência GOOSE/SV, banda para gossip e políticas de segurança. Uma pontuação alta não libera um plano inválido.</p></details>
+<h3>5.3 · Gossip seletivo</h3>
+<p>Um TICK de um <i>bay</i> de transformador pode priorizar pares que já observaram anomalias temporais de SV semelhantes. Em um <i>bay</i> de barramento, listas de comunicações permitidas podem ser mais úteis.</p>
+<figure><figcaption>Comparação de rotas ilustrativas</figcaption><div id="rotas"><svg role="img" aria-label="Rede de TICKs com rotas alternativas" viewBox="0 0 690 230"><path class="wire" d="M146 113L272 32"/><path class="wire" d="M146 113H272"/><path class="wire" d="M146 113L272 196"/><path class="wire" d="M412 32L545 113"/><path class="wire" d="M412 196L545 113"/><g class="node"><rect x="6" y="90" width="140" height="46" rx="3" fill="#cbd8e9"/><text x="76" y="119">Origem</text></g><g class="node"><rect x="272" y="9" width="140" height="46" rx="3" fill="#fff"/><text x="342" y="38">Par A</text></g><g class="node"><rect x="272" y="90" width="140" height="46" rx="3" fill="#fff"/><text x="342" y="119">Par B</text></g><g class="node"><rect x="272" y="173" width="140" height="46" rx="3" fill="#fff"/><text x="342" y="202">Par C</text></g><g class="node"><rect x="545" y="90" width="140" height="46" rx="3" fill="#fff"/><text x="615" y="119">Par D</text></g></svg><div class="buttons"><button aria-pressed="true">Agentic</button><button aria-pressed="false">Epidemic</button><button aria-pressed="false">Random-Walk</button></div><div class="controls"><button>▶ Ver passo a passo</button> <button>Próximo passo</button></div><output aria-live="polite">Compare os caminhos.</output></div></figure>
+
+<p>A seleção agêntica considera utilidade histórica, complementaridade entre distribuições distintas, distância elétrica ou topológica, confiança, custo do enlace e novidade. Algumas conexões exploram novos pares. A maioria privilegia utilidade esperada alta. <a href="#r12">[12]</a></p>
+<h3>5.4 · Invariantes de segurança</h3>
+<ol><li><strong>I1.</strong> Toda proposta do agente passa pela validação determinística antes da instalação.</li><li><strong>I2.</strong> Registros brutos do processo permanecem na zona local.</li><li><strong>I3.</strong> Cada atualização da tabela tem um estado de reversão associado.</li><li><strong>I4.</strong> Regras recebidas exigem verificação de proveniência, confiança e modo sombra antes da promoção.</li></ol>
+<aside>Proposta · pp. 4–5 · IV-C, IV-D e V <a href="#inicio">↑ Início</a></aside></section>
+
+<section id="trabalhos"><h2><b>6</b>Trabalhos relacionados</h2>
+
+<p>A Tabela I compara cinco características. Selecione o número de um trabalho para consultar a referência.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Matriz comparativa"><table><thead><tr><th>Trabalho</th><th>SG/IEC</th><th>Mitigação</th><th>Descentralização</th><th>P4/SDN</th><th>Agente</th></tr></thead><tbody>
+<tr><td>Girdhar et al. <a href="#r1">[1]</a></td><td>✓</td><td>✓</td><td>—</td><td>◐</td><td>—</td></tr>
+<tr><td>Girdhar et al. <a href="#r2">[2]</a></td><td>✓</td><td>✓</td><td>—</td><td>◐</td><td>—</td></tr>
+<tr><td>Herath et al. <a href="#r3">[3]</a></td><td>✓</td><td>✓</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Cibin et al. <a href="#r4">[4]</a></td><td>✓</td><td>✓</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Manzoor et al. <a href="#r5">[5]</a></td><td>✓</td><td>—</td><td>—</td><td>—</td><td>◐</td></tr>
+<tr><td>Zaboli et al. <a href="#r15">[15]</a></td><td>✓</td><td>—</td><td>—</td><td>—</td><td>◐</td></tr>
+<tr><td>Lozano-Paredes et al. <a href="#r6">[6]</a></td><td>✓</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Keppler et al. <a href="#r16">[16]</a></td><td>✓</td><td>—</td><td>—</td><td>—</td><td>✓</td></tr>
+<tr><td>FedDiSC <a href="#r17">[17]</a></td><td>✓</td><td>—</td><td>◐</td><td>—</td><td>—</td></tr>
+<tr><td>FeDiSa <a href="#r18">[18]</a></td><td>✓</td><td>—</td><td>◐</td><td>—</td><td>—</td></tr>
+<tr><td>P2P gossip FL <a href="#r11">[11]</a></td><td>✓</td><td>—</td><td>✓</td><td>—</td><td>—</td></tr>
+<tr><td>FedSA <a href="#r19">[19]</a></td><td>◐</td><td>—</td><td>◐</td><td>—</td><td>—</td></tr>
+<tr><td>Ormándi et al. <a href="#r10">[10]</a></td><td>—</td><td>—</td><td>✓</td><td>—</td><td>—</td></tr>
+<tr><td>Tang et al. <a href="#r12">[12]</a></td><td>—</td><td>—</td><td>✓</td><td>—</td><td>—</td></tr>
+<tr><td>Zhuge et al. <a href="#r13">[13]</a></td><td>—</td><td>—</td><td>◐</td><td>—</td><td>✓</td></tr>
+<tr><td>Romera-Paredes et al. <a href="#r14">[14]</a></td><td>—</td><td>—</td><td>—</td><td>—</td><td>✓</td></tr>
+<tr><td>Chen et al. <a href="#r8">[8]</a></td><td>—</td><td>✓</td><td>—</td><td>✓</td><td>—</td></tr>
+<tr><td>Hauser et al. <a href="#r20">[20]</a></td><td>—</td><td>◐</td><td>◐</td><td>✓</td><td>—</td></tr>
+<tr><td>Doriguzzi-Corin et al. <a href="#r21">[21]</a></td><td>—</td><td>◐</td><td>—</td><td>✓</td><td>—</td></tr>
+<tr><td>Quincozes et al. <a href="#r22">[22]</a>, <a href="#r23">[23]</a></td><td>✓</td><td>◐</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Esta proposta (planejado)</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr></tbody></table></div>
+<p><small>✓ suporte explícito · ◐ suporte parcial · — aspecto não abordado. SG/IEC indica foco em redes elétricas inteligentes ou IEC 61850. A última linha sintetiza o escopo proposto.</small></p>
+<details><summary>Quais estudos mais se aproximam da mitigação proposta?</summary><p>Girdhar e colaboradores [1–2] usam SDN para isolar tráfego e restaurar a comunicação. Herath [3] compara autenticação e regras semânticas. Cibin [4] aborda prevenção e localização de injeção em SV.</p></details>
+<details><summary>Quais são os limites da detecção?</summary><p>Os trabalhos [5], [6] e [15] estudam anomalias. O CritBench [16] avalia agentes em tarefas IEC 61850. A integração com o gerenciamento de regras do switch permanece em aberto.</p></details>
+<details><summary>O que muda em relação ao aprendizado federado?</summary><p>FedDiSC [17] e FeDiSa [18] colaboram no treinamento de modelos. Aqui, a decisão envolve a localização de regras executáveis sob restrições de memória.</p></details>
+<details><summary>Como o gossip convencional se relaciona à proposta?</summary><p>Os trabalhos [10–12] motivam a colaboração descentralizada e a escolha de pares. A proposta troca cápsulas inspecionáveis e considera o contexto elétrico.</p></details>
+<details><summary>Qual é o papel das metaheurísticas clássicas?</summary><p>FedSA [19] usa recozimento simulado no treinamento federado. O estudo propõe comparar a seleção clássica com o planejamento agêntico.</p></details>
+<details><summary>Qual é a lacuna científica?</summary><p>Os trabalhos com P4 [8], [20] e [21] mostram processamento programável. O desafio é combinar aplicação local, catálogo distribuído e troca seletiva de regras verificadas para IEC 61850.</p></details>
+<aside>Proposta · pp. 2–3 · III e Tabela I <a href="#inicio">↑ Início</a></aside></section>
+
+<script>
+painel('capsula',(m,k,n,w)=>{
+ n[1].querySelector('text').textContent=m?'Resumo':'Cápsula';
+ if(k>=0)n[k].classList.add('active');if(k===1)w[0].classList.add('moving');
+ return k<0?'Inicie a transferência ilustrativa. Os dados brutos ficam no TICK de origem.':(m?['Agregar a telemetria local.','Transmitir o resumo agregado.','O par recebe informações de utilidade.']:['Selecionar a regra e reunir seus metadados.','Transferir a cápsula com escopo, validade e proveniência.','O TICK de destino precisa verificar a cápsula antes da promoção.'])[k]
+},()=>3);
+painel('rotas',(m,k,n,w)=>{
+ const routes=[[[0],[1]],[[0,1,2],[3,4]],[[2],[4]]][m],on=k<0?routes.flat():routes[k];
+ w.forEach((e,i)=>{e.style.opacity=on.includes(i)?1:.14;if(k>=0&&on.includes(i))e.classList.add('moving')});
+ on.forEach(i=>n[[1,2,3,4,4][i]].classList.add('active'));
+ return k<0?['Seleção por utilidade e exploração.','Difusão por múltiplos vizinhos.','Uma trajetória possível de caminhada aleatória.'][m]:[['O par A oferece conhecimento complementar.','A origem explora também o par B.'],['A origem dissemina a cápsula aos vizinhos.','A e C alcançam D por rotas redundantes.'],['Nesta caminhada, a origem escolhe C.','C encaminha a cápsula a D.']][m][k]
+},()=>2);
+</script>
+<!-- Etapa 5 · Avaliação, etapas, limites e bibliografia -->
+<section id="avaliacao"><h2><b>7</b>Avaliação experimental</h2>
+
+<p>A proposta propõe um protocolo de avaliação. As figuras apresentam o desenho experimental e as comparações previstas. Ainda faltam medições para estabelecer o desempenho da arquitetura.</p>
+<blockquote>Como distribuir regras e selecionar pares para ampliar a cobertura de ataques sem exceder os limites de memória, latência e comunicação da subestação?</blockquote>
+<h3>Cinco objetivos de avaliação</h3>
+<ol><li>Verificar a instalação de regras no switch e o funcionamento do ciclo TICK.</li><li>Comparar a cobertura de ataques e o bloqueio indevido de tráfego legítimo.</li><li>Medir o impacto sobre a latência e a variação no tempo de entrega de GOOSE e SV.</li><li>Avaliar memória, banda e convergência à medida que a rede cresce.</li><li>Testar a colaboração com pares comprometidos e ataques distribuídos de forma desigual.</li></ol>
+<figure><figcaption>FIG. 09 &nbsp; / &nbsp; Ambiente experimental proposto</figcaption><svg role="img" aria-label="Quatro subestações com seis bays cada" viewBox="0 0 700 286"><g transform="translate(0 0)"><rect x="4" y="4" width="340" height="131" fill="#f1f5f9" rx="3" stroke="#1C2733" stroke-width="2"/><text x="174" y="30">Subestação 1</text><g class="node"><rect x="13" y="42" width="101" height="36" rx="3" fill="#dde6f1"/><text x="63.5" y="66">Bay 1</text></g><g class="node"><rect x="123" y="42" width="101" height="36" rx="3" fill="#dde6f1"/><text x="173.5" y="66">Bay 2</text></g><g class="node"><rect x="233" y="42" width="101" height="36" rx="3" fill="#dde6f1"/><text x="283.5" y="66">Bay 3</text></g><g class="node"><rect x="13" y="85" width="101" height="36" rx="3" fill="#dde6f1"/><text x="63.5" y="109">Bay 4</text></g><g class="node"><rect x="123" y="85" width="101" height="36" rx="3" fill="#dde6f1"/><text x="173.5" y="109">Bay 5</text></g><g class="node"><rect x="233" y="85" width="101" height="36" rx="3" fill="#dde6f1"/><text x="283.5" y="109">Bay 6</text></g></g><g transform="translate(350 0)"><rect x="4" y="4" width="340" height="131" fill="#f1f5f9" rx="3" stroke="#1C2733" stroke-width="2"/><text x="174" y="30">Subestação 2</text><g class="node"><rect x="13" y="42" width="101" height="36" rx="3" fill="#dde6f1"/><text x="63.5" y="66">Bay 1</text></g><g class="node"><rect x="123" y="42" width="101" height="36" rx="3" fill="#dde6f1"/><text x="173.5" y="66">Bay 2</text></g><g class="node"><rect x="233" y="42" width="101" height="36" rx="3" fill="#dde6f1"/><text x="283.5" y="66">Bay 3</text></g><g class="node"><rect x="13" y="85" width="101" height="36" rx="3" fill="#dde6f1"/><text x="63.5" y="109">Bay 4</text></g><g class="node"><rect x="123" y="85" width="101" height="36" rx="3" fill="#dde6f1"/><text x="173.5" y="109">Bay 5</text></g><g class="node"><rect x="233" y="85" width="101" height="36" rx="3" fill="#dde6f1"/><text x="283.5" y="109">Bay 6</text></g></g><g transform="translate(0 141)"><rect x="4" y="4" width="340" height="131" fill="#f1f5f9" rx="3" stroke="#1C2733" stroke-width="2"/><text x="174" y="30">Subestação 3</text><g class="node"><rect x="13" y="42" width="101" height="36" rx="3" fill="#dde6f1"/><text x="63.5" y="66">Bay 1</text></g><g class="node"><rect x="123" y="42" width="101" height="36" rx="3" fill="#dde6f1"/><text x="173.5" y="66">Bay 2</text></g><g class="node"><rect x="233" y="42" width="101" height="36" rx="3" fill="#dde6f1"/><text x="283.5" y="66">Bay 3</text></g><g class="node"><rect x="13" y="85" width="101" height="36" rx="3" fill="#dde6f1"/><text x="63.5" y="109">Bay 4</text></g><g class="node"><rect x="123" y="85" width="101" height="36" rx="3" fill="#dde6f1"/><text x="173.5" y="109">Bay 5</text></g><g class="node"><rect x="233" y="85" width="101" height="36" rx="3" fill="#dde6f1"/><text x="283.5" y="109">Bay 6</text></g></g><g transform="translate(350 141)"><rect x="4" y="4" width="340" height="131" fill="#f1f5f9" rx="3" stroke="#1C2733" stroke-width="2"/><text x="174" y="30">Subestação 4</text><g class="node"><rect x="13" y="42" width="101" height="36" rx="3" fill="#dde6f1"/><text x="63.5" y="66">Bay 1</text></g><g class="node"><rect x="123" y="42" width="101" height="36" rx="3" fill="#dde6f1"/><text x="173.5" y="66">Bay 2</text></g><g class="node"><rect x="233" y="42" width="101" height="36" rx="3" fill="#dde6f1"/><text x="283.5" y="66">Bay 3</text></g><g class="node"><rect x="13" y="85" width="101" height="36" rx="3" fill="#dde6f1"/><text x="63.5" y="109">Bay 4</text></g><g class="node"><rect x="123" y="85" width="101" height="36" rx="3" fill="#dde6f1"/><text x="173.5" y="109">Bay 5</text></g><g class="node"><rect x="233" y="85" width="101" height="36" rx="3" fill="#dde6f1"/><text x="283.5" y="109">Bay 6</text></g></g></svg><p><strong>4 subestações × 6 bays = 24 switches e 24 TICKs.</strong> Cada bay recebe um switch programável e um TICK.</p></figure>
+
+<p>A configuração SCL/SCD delimita os publicadores, os assinantes e os conjuntos de dados. O tráfego inclui eventos normais, rajadas legítimas, replay, supressão, anomalias temporais e injeção de SV. A avaliação colaborativa inclui tentativas de disseminar regras contaminadas.</p>
+<h3>Estratégias de comparação</h3>
+<details><summary>B1 · Static Switch-Only</summary><p>Regras estáticas no switch. É o ponto de partida para medir o efeito do TICK.</p></details>
+<details><summary>B2 · Switch + Local TICK</summary><p>Adiciona gerenciamento local, sem troca entre pares.</p></details>
+<details><summary>B3 · Epidemic Gossip</summary><p>Usa disseminação epidêmica para comparar o custo de comunicação.</p></details>
+<details><summary>B4 · Random-Walk Gossip</summary><p>Encaminha o conhecimento por caminhada aleatória entre pares.</p></details>
+<details><summary>B5 · Classical Metaheuristic</summary><p>Usa seleção clássica inspirada no recozimento simulado federado [19].</p></details>
+<details><summary>B6 · Centralized Rule Orchestration</summary><p>Concentra a orquestração de regras para comparação com a abordagem distribuída.</p></details>
+<details><summary>P · Agentic Metaheuristics</summary><p>Combina planejamento limitado por operadores, validação determinística e seleção adaptativa de pares.</p></details>
+<h3>Métricas por grupo</h3>
+<details><summary>Segurança</summary><p>Taxas de verdadeiros e falsos positivos, precisão, recall, F1 e cobertura de ataques conhecidos e de dia zero.</p></details>
+<details><summary>Desempenho operacional</summary><p>Latência adicional GOOSE/SV, jitter, bloqueio de quadros legítimos e indicadores de impacto na proteção.</p></details>
+<details><summary>Consumo de recursos</summary><p>Ocupação da tabela, CPU e memória do TICK, banda de gossip, tempo de convergência e rotatividade de regras.</p></details>
+<details><summary>Resiliência colaborativa</summary><p>Tempo de propagação de cápsulas eficazes, desempenho sob distribuições não idênticas, tolerância a pares comprometidos e frequência de reversões.</p></details>
+<aside>Proposta · p. 5 · VI <a href="#inicio">↑ Início</a></aside></section>
+
+<section id="etapas"><h2><b>8</b>Etapas da pesquisa</h2>
+
+<p>Esta linha do tempo organiza o trabalho descrito na proposta em nove etapas. O verde indica definições documentadas. O cinza indica trabalho previsto. A proposta não identifica atividades em execução nem informa datas de conclusão experimental.</p>
+<figure><figcaption>Da formulação à validação</figcaption><svg role="img" aria-label="Definir a arquitetura, Formular a otimização, Especificar a avaliação, Gerar tráfego IEC 61850, Implementar o plano P4, Instanciar o ciclo TICK, Emular com Mininet, Simular em escala, Validar com HIL (opcional)" viewBox="0 0 560 480"><path d="M36 24V449" stroke="#1C2733" stroke-width="3"/><circle cx="36" cy="25" r="19" fill="#A9D3B4" stroke="#1C2733" stroke-width="2"/><text x="36" y="31">1</text><text style="text-anchor:start" x="75" y="31">Definir a arquitetura</text><text style="text-anchor:end;font-size:14px" x="550" y="31">Documentada</text><circle cx="36" cy="78" r="19" fill="#A9D3B4" stroke="#1C2733" stroke-width="2"/><text x="36" y="84">2</text><text style="text-anchor:start" x="75" y="84">Formular a otimização</text><text style="text-anchor:end;font-size:14px" x="550" y="84">Documentada</text><circle cx="36" cy="131" r="19" fill="#A9D3B4" stroke="#1C2733" stroke-width="2"/><text x="36" y="137">3</text><text style="text-anchor:start" x="75" y="137">Especificar a avaliação</text><text style="text-anchor:end;font-size:14px" x="550" y="137">Documentada</text><circle cx="36" cy="184" r="19" fill="#E1E4E9" stroke="#1C2733" stroke-width="2"/><text x="36" y="190">4</text><text style="text-anchor:start" x="75" y="190">Gerar tráfego IEC 61850</text><text style="text-anchor:end;font-size:14px" x="550" y="190">Prevista</text><circle cx="36" cy="237" r="19" fill="#E1E4E9" stroke="#1C2733" stroke-width="2"/><text x="36" y="243">5</text><text style="text-anchor:start" x="75" y="243">Implementar o plano P4</text><text style="text-anchor:end;font-size:14px" x="550" y="243">Prevista</text><circle cx="36" cy="290" r="19" fill="#E1E4E9" stroke="#1C2733" stroke-width="2"/><text x="36" y="296">6</text><text style="text-anchor:start" x="75" y="296">Instanciar o ciclo TICK</text><text style="text-anchor:end;font-size:14px" x="550" y="296">Prevista</text><circle cx="36" cy="343" r="19" fill="#E1E4E9" stroke="#1C2733" stroke-width="2"/><text x="36" y="349">7</text><text style="text-anchor:start" x="75" y="349">Emular com Mininet</text><text style="text-anchor:end;font-size:14px" x="550" y="349">Prevista</text><circle cx="36" cy="396" r="19" fill="#E1E4E9" stroke="#1C2733" stroke-width="2"/><text x="36" y="402">8</text><text style="text-anchor:start" x="75" y="402">Simular em escala</text><text style="text-anchor:end;font-size:14px" x="550" y="402">Prevista</text><circle cx="36" cy="449" r="19" fill="#E1E4E9" stroke="#1C2733" stroke-width="2"/><text x="36" y="455">9</text><text style="text-anchor:start" x="75" y="455">Validar com HIL (opcional)</text><text style="text-anchor:end;font-size:14px" x="550" y="455">Prevista</text></svg></figure>
+
+<p>PSCAD/EMT e ERENO podem gerar tráfego. BMv2 e P4Runtime permitem verificar o programa e a instalação das regras. Mininet permite repetir topologias. Para redes maiores, a proposta propõe ns-3 e P4sim. A validação com hardware é opcional no protocolo. <a href="#r23">[23]</a> <a href="#r24">[24]</a> <a href="#r25">[25]</a> <a href="#r26">[26]</a></p>
+<aside>Proposta · pp. 5–6 · VI–VIII <a href="#inicio">↑ Início</a></aside></section>
+
+<section id="decisoes"><h2><b>9</b>Decisões arquiteturais e limitações</h2>
+
+<details><summary>Por que usar P4?</summary><p>O switch pode examinar campos de protocolos e aplicar ações determinísticas durante o encaminhamento. Entradas, registradores, estados do analisador e operações por pacote são limitados.</p></details>
+<details><summary>Por que manter um TICK ao lado do switch?</summary><p>Ele conserva um conjunto maior de regras, verifica a semântica local, acompanha a utilidade de pares e administra a reversão. Pode executar em um computador industrial, placa única ou servidor de borda.</p></details>
+<details><summary>O agente pode alterar diretamente o switch?</summary><p>O agente apenas propõe planos com operadores delimitados. Ferramentas determinísticas verificam a proposta e a autorização precede a execução. O modelo de linguagem fica fora do caminho dos pacotes.</p></details>
+<details><summary>Por que combinar gossip e cápsulas?</summary><p>A seleção de pares limita redundância. A cápsula expõe gatilho, ação, custo, escopo e proveniência para avaliação local antes do uso.</p></details>
+<details><summary>Em que componentes a arquitetura confia?</summary><p>O núcleo inclui switch, verificador determinístico e arquivos SCL/SCD locais. O modelo supõe um canal P4Runtime seguro e armazenamento de reversão protegido. Considera IEDs e TICKs comprometidos e tentativas de induzir bloqueios indevidos.</p></details>
+<details><summary>Qual é a contribuição da IEC 61850?</summary><p>As relações descritas em SCL permitem conferir publicadores, assinantes e o escopo de cada regra. A utilidade prática desses escopos ainda exige avaliação.</p></details>
+<details><summary>A proposta especifica o JEV?</summary><p>O texto não identifica o JEV nem define um modelo comercial para o agente. A proposta descreve as funções do agente e seus limites.</p></details>
+<details><summary>O que Mininet e BMv2 permitem demonstrar?</summary><p>A emulação permite verificar o funcionamento. Para sustentar afirmações de latência em produção, a proposta exige testes em hardware P4 ou com hardware no circuito (HIL).</p></details>
+<details><summary>O que ainda precisa de validação?</summary><p>A estabilidade do gossip diante de pares adversários, a precisão dos custos para diferentes alvos P4, o escopo derivado da SCL e os efeitos da promoção após o modo sombra. Os protocolos criptográficos de transporte ficam fora do escopo.</p></details>
+<details><summary>Qual é a contribuição original proposta?</summary><p>Tratar a distribuição das regras e a escolha dos pares como um problema conjunto de otimização sob restrições, com aplicação determinística e planejamento agêntico.</p></details>
+<details><summary>Glossário</summary><p>IED é um dispositivo eletrônico inteligente. GOOSE distribui eventos. SV transporta valores amostrados. SCL descreve a configuração. TICK é o nó de borda associado ao switch. Gossip é a troca entre pares. Modo sombra observa uma regra candidata. Rollback restaura um estado seguro.</p></details>
+<aside>Proposta · pp. 3–6 · IV–VIII <a href="#inicio">↑ Início</a></aside></section>
+
+<section id="referencias"><h2><b>§</b>Referências</h2>
+
+<ol><li id="r1">M. Girdhar, J. Hong, W. Su, A. Herath, and C.-C. Liu, “SDN-based dynamic cybersecurity framework of iec-61850 communications in smart grid,” 2023.  <a href="#trabalhos">↩ Voltar à seção</a></li>
+<li id="r2">M. Girdhar, K. Park, W. Su, J. Hong, A. Herath, and C.-C. Liu, “SDN-based smart cyber switching (SCS) for cyber restoration of a digital substation,” 2024.  <a href="#trabalhos">↩ Voltar à seção</a></li>
+<li id="r3">A. Herath, C.-C. Liu, J. Hong, and K. Park, “Evaluation of real-time mitigation techniques for cyber security in iec 61850 / iec 62351 substations,” 2025.  <a href="#trabalhos">↩ Voltar à seção</a></li>
+<li id="r4">N. Cibin, B. Mulder, H. Carstens, P. Palensky, and A. Ştefanov, “Cyber attacks detection, prevention, and source localization in digital substation communication using hybrid statistical-deep learning,” 2025.  <a href="#trabalhos">↩ Voltar à seção</a></li>
+<li id="r5">F. Manzoor, V. Khattar, A. Herath, C. Black, M. C. Nielsen, J. Hong, C.-C. Liu, and M. Jin, “Detecting zero-day attacks in digital substations via in-context learning,” 2025.  <a href="#trabalhos">↩ Voltar à seção</a></li>
+<li id="r6">D. Lozano-Paredes, L. Bote-Curiel, J. R. Feijóo-Martínez, I. Gómez-Talal, and J. L. Rojo-Álvarez, “Explainable autoencoder-based anomaly detection in iec 61850 goose networks,” 2026.  <a href="#trabalhos">↩ Voltar à seção</a></li>
+<li id="r7">P. Bosshart, D. Daly, M. Izzard, N. McKeown, J. Rexford, C. Schlesinger, D. Talayco, A. Vahdat, G. Varghese, and D. Walker, “P4: Programming protocol-independent packet processors,” ACM SIGCOMM Computer Communication Review, vol. 44, no. 3, pp. 87–95, 2014.  <a href="#iec">↩ Voltar à seção</a></li>
+<li id="r8">Y. Chen, S. Layeghy, L. D. Manocchio, and M. Portmann, “P4-NIDS: High-performance network monitoring and intrusion detection in p4,” 2024.  <a href="#trabalhos">↩ Voltar à seção</a></li>
+<li id="r9">IEC 61850-6: Communication networks and systems for power utility automation – Part 6: Configuration description language for communication in electrical substations related to IEDs, International Electrotechnical Commission Std., 2009.  <a href="#iec">↩ Voltar à seção</a></li>
+<li id="r10">R. Ormándi, I. Hegedűs, and M. Jelasity, “Gossip learning with linear models on fully distributed data,” in Proc. IEEE International Conference on Peer-to-Peer Computing, 2011.  <a href="#trabalhos">↩ Voltar à seção</a></li>
+<li id="r11">M. A. Husnoo, A. Anwar, M. E. Haque, and A. N. Mahmood, “Decentralized federated anomaly detection in smart grids: A p2p gossip approach,” 2024.  <a href="#trabalhos">↩ Voltar à seção</a></li>
+<li id="r12">Z. Tang, S. Shi, and X. Chu, “Communication-efficient decentralized learning with sparsification and adaptive peer selection,” 2020.  <a href="#trabalhos">↩ Voltar à seção</a></li>
+<li id="r13">M. Zhuge, W. Wang, L. Kirsch, F. Faccio, D. Khizbullin, and J. Schmidhuber, “Language agents as optimizable graphs,” 2024.  <a href="#trabalhos">↩ Voltar à seção</a></li>
+<li id="r14">B. Romera-Paredes, M. Barekatain, A. Novikov, M. Balog, M. P. Kumar, E. Dupont, F. J. Ruiz, J. S. Ellenberg, P. Wang, O. Fawzi, P. Kohli, and A. Fawzi, “Mathematical discoveries from program search with large language models,” Nature, vol. 625, pp. 468–475, 2024.  <a href="#trabalhos">↩ Voltar à seção</a></li>
+<li id="r15">A. Zaboli, S. L. Choi, T.-J. Song, and J. Hong, “A novel generative ai-based framework for anomaly detection in multicast messages in smart grid communications,” 2024.  <a href="#trabalhos">↩ Voltar à seção</a></li>
+<li id="r16">G. Keppler, M. Gstür, and V. Hagenmeyer, “CritBench: A framework for evaluating cybersecurity capabilities of large language models in iec 61850 digital substation environments,” 2026.  <a href="#trabalhos">↩ Voltar à seção</a></li>
+<li id="r17">M. A. Husnoo, A. Anwar, H. T. Reda, N. Hosseinzadeh, S. N. Islam, A. N. Mahmood, and R. Doss, “FedDiSC: A computation-efficient federated learning framework for power systems disturbance and cyber attack discrimination,” 2023.  <a href="#trabalhos">↩ Voltar à seção</a></li>
+<li id="r18">——, “FeDiSa: A semi-asynchronous federated learning framework for power system fault and cyberattack discrimination,” 2023.  <a href="#trabalhos">↩ Voltar à seção</a></li>
+<li id="r19">H. N. C. Neto, I. Dusparic, D. M. F. Mattos, and N. C. Fernandes, “FedSA: Accelerating intrusion detection in collaborative environments with federated simulated annealing,” 2022.  <a href="#trabalhos">↩ Voltar à seção</a></li>
+<li id="r20">F. Hauser, M. Schmidt, M. Häberle, and M. Menth, “P4-MACsec: Dynamic topology monitoring and data layer protection with macsec in p4-sdn,” 2019.  <a href="#trabalhos">↩ Voltar à seção</a></li>
+<li id="r21">R. Doriguzzi-Corin, L. A. D. Knob, L. Mendozzi, D. Siracusa, and M. Savi, “Introducing packet-level analysis in programmable data planes to advance network intrusion detection,” 2023.  <a href="#trabalhos">↩ Voltar à seção</a></li>
+<li id="r22">S. E. Quincozes et al., “A survey on intrusion detection and prevention systems in digital substations,” Computer Networks, 2021.  <a href="#trabalhos">↩ Voltar à seção</a></li>
+<li id="r23">S. E. Quincozes, “ERENO: A framework for generating and processing realistic iec 61850 intrusion detection datasets,” Ph.D. dissertation, Universidade Federal Fluminense, 2022.  <a href="#etapas">↩ Voltar à seção</a></li>
+<li id="r24">P4 Language Consortium, “BMv2: The p4 behavioral model,” <a href="https://github.com/p4lang/behavioral-model">https://github.com/p4lang/behavioral-model</a>, 2026, accessed: 2026-06-12.  <a href="#etapas">↩ Voltar à seção</a></li>
+<li id="r25">B. Lantz, B. Heller, and N. McKeown, “A network in a laptop: Rapid prototyping for software-defined networks,” in Proc. ACM HotNets, 2010.  <a href="#etapas">↩ Voltar à seção</a></li>
+<li id="r26">M. Ma and G. T. Nguyen, “P4sim: Programming protocol-independent packet processors in ns-3,” 2025. <a href="#etapas">↩ Voltar à seção</a></li></ol>
+<aside>Proposta · pp. 6–7 · Referências <a href="#inicio">↑ Início</a></aside></section>
+
+</main><footer>PROJETO DE TESE · PPGCO/FACOM/UFU <a href="#inicio">↑ Voltar ao topo</a></footer>
+<script>
+document.querySelectorAll('figure svg').forEach(s=>{
+ const wrap=document.createElement('div');wrap.className='canvas';s.before(wrap);wrap.append(s);
+ if(wrap.scrollWidth>wrap.clientWidth){wrap.tabIndex=0;wrap.setAttribute('aria-label','Diagrama com rolagem horizontal')}
+});
+document.querySelectorAll('a[href^="#r"]').forEach(a=>a.addEventListener('click',()=>{
+ const source=a.closest('section'),ref=document.getElementById(a.hash.slice(1));
+ if(source&&ref&&ref.matches('li'))ref.lastElementChild.href='#'+source.id
+}));
+</script></body></html>
